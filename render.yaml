@@ -15,5 +15,7 @@ services:
         sync: false
       - key: DATABASE_URL
         sync: false
+      - key: DB_SCHEMA
+        value: otp_sms
       - key: APP_NAME
         value: MyApp

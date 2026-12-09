@@ -85,6 +85,9 @@ DB_URL = E("DATABASE_URL", "")
 if DB_URL.startswith("postgres://"):
     DB_URL = "postgresql://" + DB_URL[len("postgres://"):]
 PG = DB_URL.startswith("postgresql://")
+DB_SCHEMA = E("DB_SCHEMA", "public")
+if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", DB_SCHEMA):
+    DB_SCHEMA = "public"
 SQLITE_PATH = E("SQLITE_PATH", os.path.join(BASE, "data.db"))
 _dblock = threading.Lock()
 _pg = {"conn": None}
@@ -96,7 +99,10 @@ def _exec(sql, p, fetch):
         for attempt in (1, 2):
             try:
                 if _pg["conn"] is None or _pg["conn"].closed:
-                    _pg["conn"] = psycopg2.connect(DB_URL, connect_timeout=10)
+                    connect_args = {"connect_timeout": 10}
+                    if DB_SCHEMA != "public":
+                        connect_args["options"] = f"-csearch_path={DB_SCHEMA},public"
+                    _pg["conn"] = psycopg2.connect(DB_URL, **connect_args)
                 c = _pg["conn"]
                 with c.cursor() as cur:
                     cur.execute(sql, p)

@@ -4,12 +4,13 @@ Website me 3 option: **Add phone** (sender SIM) | **Create API** (`sk_live_...` 
 AI guide: `/guide` (copy karke kisi bhi AI ko dein).
 
 ## Live karne ke 5 qadam
-1. **GitHub**: is folder ko naye (private) repo me upload karein.
-2. **Free database (data na ude)**: neon.tech par free Postgres banayen, `Connection string` copy karein
-   (`postgresql://...sslmode=require`). Render ki disk restart par saaf ho jati hai, is liye DB bahar rakhi hai.
+1. **GitHub**: is folder ko public repo `rajahaider50/otp-sms-pro-v2` me push kiya gaya hai.
+2. **Free database (data na ude)**: Supabase ke free project me `otp_sms` schema aur is app ke tables banaye gaye hain.
+   Supabase ka PostgreSQL `Connection string` Render me `DATABASE_URL` ke طور پر set karein.
 3. **Render**: New > Blueprint (ya Web Service) > repo chunein. Environment Variables:
    - `ADMIN_PASSWORD` = panel ka mazboot password
-   - `DATABASE_URL` = Neon wali string
+   - `DATABASE_URL` = Supabase wali string
+   - `DB_SCHEMA` = `otp_sms` (render.yaml khud set karta hai)
    - `SECRET_KEY` = (render.yaml khud bana deta hai; baad me badalna nahi, warna saved gateway passwords nahi khulenge)
    - `APP_NAME` = aapki app ka naam (SMS me nazar aata hai)
 4. **Phone par SMS Gateway app**: *Cloud server* ON karein, wahan jo username/password milay woh panel ke

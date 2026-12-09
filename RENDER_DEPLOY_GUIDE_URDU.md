@@ -8,16 +8,17 @@ GitHub کی public repository تیار ہے:
 
 ## 1. پہلے database تیار کریں
 
-یہ app live data کے لیے PostgreSQL استعمال کرتی ہے۔ Render کی ephemeral filesystem پر SQLite data رکھنا مناسب نہیں، اس لیے Neon، Supabase یا کسی دوسرے PostgreSQL provider پر database بنائیں۔
+یہ app live data کے لیے PostgreSQL استعمال کرتی ہے۔ Render کی ephemeral filesystem پر SQLite data رکھنا مناسب نہیں۔ اس project کے لیے موجودہ free Supabase project `Evira Commerce Backend` میں الگ `otp_sms` schema تیار کیا گیا ہے، اس لیے دوسرے project tables متاثر نہیں ہوتے۔
 
-1. PostgreSQL database بنائیں۔
-2. اس کی connection string copy کریں۔ یہ عموماً اس شکل میں ہوگی:
+1. Supabase Dashboard میں project کھولیں اور **Connect** سے PostgreSQL connection string لیں۔
+2. Connection string copy کریں۔ یہ عموماً اس شکل میں ہوگی:
 
 ```text
 postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require
 ```
 
 3. Connection string کسی public file، GitHub commit یا chat میں paste نہ کریں۔
+4. Render میں `DATABASE_URL` کے ساتھ `DB_SCHEMA=otp_sms` بھی رکھیں۔ موجودہ `render.yaml` یہ value خود set کرتا ہے۔
 
 ## 2. Render میں GitHub connect کریں
 
@@ -47,6 +48,7 @@ Blueprint میں دو values `sync: false` ہیں۔ Deploy کے دوران Rende
 ```text
 ADMIN_PASSWORD = panel کے لیے نیا اور مضبوط password
 DATABASE_URL = PostgreSQL provider کی مکمل connection string
+DB_SCHEMA = otp_sms
 APP_NAME = اپنی app کا نام
 ```
 
