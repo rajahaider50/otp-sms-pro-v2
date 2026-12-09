@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{app}} API Guide</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1a1a1a;--ac:#0a7d4f;--bd:#d9dce1}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1e;--tx:#eee;--bd:#333}}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:14px}
+.w{max-width:760px;margin:auto}button{padding:11px 16px;border:0;border-radius:8px;background:var(--ac);color:#fff;font-size:15px;margin-right:8px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;font-size:13px;line-height:1.5}
+a{color:var(--ac)}
+</style></head><body><div class="w">
+<h2>{{app}} SMS API Guide</h2>
+<p>Yeh poori guide kisi bhi AI (ChatGPT, Claude, Gemini...) ko paste kar dein aur kahein: <i>"is API ko mere project me integrate karo"</i>.</p>
+<button onclick="navigator.clipboard.writeText(document.getElementById('g').textContent);this.textContent='Copied!'">Copy guide</button>
+<a href="/guide.md">Raw .md</a> · <a href="/">Panel</a>
+<pre id="g">{{text}}</pre></div></body></html>
