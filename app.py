@@ -101,7 +101,7 @@ def _exec(sql, p, fetch):
                 if _pg["conn"] is None or _pg["conn"].closed:
                     connect_args = {"connect_timeout": 10}
                     if DB_SCHEMA != "public":
-                        connect_args["options"] = f"-csearch_path={DB_SCHEMA},public"
+                        connect_args["options"] = f"-c search_path={DB_SCHEMA},public"
                     _pg["conn"] = psycopg2.connect(DB_URL, **connect_args)
                 c = _pg["conn"]
                 with c.cursor() as cur:
