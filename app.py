@@ -29,6 +29,8 @@ if not E("SECRET_KEY"):
     log.warning("SECRET_KEY set nahi: ADMIN_PASSWORD se bana liya. Live par SECRET_KEY zaroor set karein.")
 DRY_RUN = E("DRY_RUN", "0") == "1"
 CLOUD_URL = E("GATEWAY_CLOUD_URL", "https://api.sms-gate.app/3rdparty/v1")
+GATEWAY_DEVICE_ID = E("GATEWAY_DEVICE_ID", "").strip()
+GATEWAY_API_TOKEN = E("GATEWAY_API_TOKEN", "").strip()
 CONFIRM_WAIT = ei("CONFIRM_WAIT_SECONDS", 6)
 SIM_FALLBACK = E("SIM_FALLBACK", "1") == "1"
 DEF = dict(key_hour=ei("DEFAULT_KEY_HOURLY", 20), key_day=ei("DEFAULT_KEY_DAILY", 100),
@@ -186,13 +188,18 @@ def gw_call(phone, method, suffix="", body=None, timeout=15):
         base, paths = CLOUD_URL.rstrip("/"), ["/messages"]
     else:
         base, paths = (phone["gw_url"] or "").rstrip("/"), ["/message", "/messages"]
-    auth = base64.b64encode(f"{phone['gw_user']}:{dec(phone['gw_pass'])}".encode()).decode()
+    auth_headers = {"Content-Type": "application/json"}
+    if phone["mode"] == "cloud" and GATEWAY_API_TOKEN:
+        auth_headers["Authorization"] = "Bearer " + GATEWAY_API_TOKEN
+    else:
+        auth = base64.b64encode(f"{phone['gw_user']}:{dec(phone['gw_pass'])}".encode()).decode()
+        auth_headers["Authorization"] = "Basic " + auth
     last = (0, {})
     for p in paths:
         req = urllib.request.Request(
             base + p + suffix, method=method,
             data=json.dumps(body).encode() if body is not None else None,
-            headers={"Content-Type": "application/json", "Authorization": "Basic " + auth})
+            headers=auth_headers)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 raw = r.read().decode()
@@ -211,6 +218,8 @@ def gw_call(phone, method, suffix="", body=None, timeout=15):
 
 def _send_once(phone, number, text, sim):
     body = {"textMessage": {"text": text}, "phoneNumbers": [number]}
+    if phone["mode"] == "cloud" and GATEWAY_DEVICE_ID:
+        body["deviceId"] = GATEWAY_DEVICE_ID
     if sim is not None:
         body["simNumber"] = int(sim)            # gateway me SIM 1-based hai
     try:
